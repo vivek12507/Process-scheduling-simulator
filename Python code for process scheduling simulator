@@ -1,0 +1,22 @@
+# Process Scheduling Simulator (FCFS)
+
+processes = [
+    {"pid": 1, "burst_time": 5},
+    {"pid": 2, "burst_time": 3},
+    {"pid": 3, "burst_time": 8}
+]
+
+waiting_time = 0
+total_waiting_time = 0
+
+print("PID\tBurst Time\tWaiting Time")
+
+for process in processes:
+    print(process["pid"], "\t", process["burst_time"], "\t\t", waiting_time)
+    
+    total_waiting_time += waiting_time
+    waiting_time += process["burst_time"]
+
+average_waiting_time = total_waiting_time / len(processes)
+
+print("\nAverage Waiting Time =", average_waiting_time)
